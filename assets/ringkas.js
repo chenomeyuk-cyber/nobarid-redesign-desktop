@@ -46,3 +46,28 @@
   trim();
   window.addEventListener('load', trim);
 })();
+
+/* ---- Liga populer: panah geser kiri/kanan (desktop; di HP panah disembunyikan CSS, geser pakai jari) ---- */
+(function () {
+  function init() {
+    var sec = document.querySelector('section[aria-labelledby="liga-t"]');
+    var rail = sec && sec.querySelector('.ligas');
+    var sh = sec && sec.querySelector('.sh');
+    if (!rail || !sh || sh.querySelector('.arrows')) return;
+    sh.insertAdjacentHTML('beforeend', '<div class="sh-r"><span class="arrows"><button type="button" class="ar" data-d="-1" aria-label="Sebelumnya"><svg class="ico"><use href="#i-prev"/></svg></button><button type="button" class="ar" data-d="1" aria-label="Berikutnya"><svg class="ico"><use href="#i-next"/></svg></button></span></div>');
+    var btns = [].slice.call(sh.querySelectorAll('.ar'));
+    var upd = function () {
+      btns.forEach(function (b) {
+        b.disabled = b.dataset.d === '-1' ? rail.scrollLeft <= 2 : rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+      });
+    };
+    btns.forEach(function (b) {
+      b.addEventListener('click', function () { rail.scrollBy({ left: (+b.dataset.d) * rail.clientWidth * 0.9, behavior: 'smooth' }); });
+    });
+    rail.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    window.addEventListener('load', upd);
+    upd();
+  }
+  init();
+})();
