@@ -221,3 +221,51 @@ Alur baru, satu tempat tanpa pindah halaman:
 - Live score tetap ada di Beranda desktop (permintaan Alfred). Hanya Beranda HP yang tidak menampilkannya. Pemangkasan lain pada versi ringkas tidak berubah.
 - Tinggi halaman diukur ulang (Chrome, lebar 1920 dan 390, index-lama.html vs index.html): desktop 3423 ke 2891 px (sekitar -16%), HP 3911 ke 2941 px (sekitar -25%). Angka lama (3526/4203) diukur di kondisi lain; pakai angka ini.
 
+
+## Posisi Liga populer (18 Des 2026)
+- Liga populer di Beranda tepat di bawah section Sepak bola (sebelumnya di bawah semua section olahraga). Kalau Sepak bola tidak diikuti, di bawah section olahraga pertama.
+
+## Revisi: Atur Beranda hanya untuk olahraga (18 Des 2026, usulan)
+- Atur Beranda sekarang hanya memilih olahraga yang tampil di Beranda (maks 3, min 1). Tab Liga dan section liga di Beranda dihapus; kotak ajakan jadi "Mau olahraga lain di Beranda?" dan tombol bar jadi "Tambah olahraga".
+- Liga dan tim favorit diatur lewat Pilih favorit dan hanya mengurutkan siaran (naik ke atas, "Siaran favoritmu"). Tidak menambah section. Ini menggantikan aturan di bagian "Atur Beranda" di atas yang menyebut liga yang diikuti jadi section dan datanya satu.
+- Alasan: section liga hanya mengelompokkan ulang siaran yang sudah ada di section olahraga, memanjangkan Beranda, dan membuat dua kotak ajakan terasa kembar. Belum diuji ke user; perlu konfirmasi Alfred/AM dan Tim Dev.
+- Chip favorit di Beranda (liga dan tim) punya tanda x untuk berhenti mengikuti langsung dari Beranda. Muncul toast dengan Urungkan; aksi butuh login seperti Ikuti lainnya (18 Des 2026).
+
+## Siaran favoritmu kembali di Beranda (18 Des 2026, usulan)
+- Kalau user sudah punya favorit: judul "Siaran favoritmu" dengan jumlah live, chip favorit (liga dan tim, ada x), lalu satu baris kartu yang hanya berisi pertandingan favorit yang sedang live (tanpa jadwal akan datang). Tautan "Kelola favorit" tampil lagi di kepala blok.
+- Kalau belum ada favorit yang live: satu baris catatan "Belum ada pertandingan favoritmu yang live sekarang" dengan tautan ke Jadwal.
+- Kalau belum punya favorit: tetap satu baris ajakan "Pilih favorit" seperti sebelumnya.
+- Di HP, kartunya hanya live tanpa host dan memakai tampilan seragam yang sama dengan section olahraga; chip digeser satu baris.
+- Tujuan: hasil memilih favorit langsung terlihat di Beranda. Belum diuji ke user.
+
+## Revisi: minimal 3 olahraga di Beranda (18 Des 2026)
+- Aturan olahraga di Beranda berubah dari "maksimal 3, minimal 1" menjadi "minimal 3, tanpa batas atas". Bawaan tetap Sepak bola, E-Sport, Bulutangkis; pilihan kurang dari 3 dilengkapi bawaan. Tombol Hapus dan saklar mati hanya bisa selama sisa olahraga masih 3 atau lebih. Menggantikan angka di bagian Atur Beranda di atas.
+
+## Olahraga pilihan tanpa siaran live (18 Des 2026, usulan)
+- Olahraga yang dipilih user tetap tampil walau tidak ada yang live (supaya aturan minimal 3 tidak bocor dan pilihan user dihormati), tapi hanya satu baris: judul, "0 live", dan kotak "Belum ada siaran live. Lihat jadwal". Kalau ada jadwal berikutnya (desktop), ditulis "Berikutnya: waktu dan nama pertandingan".
+- Urutan: olahraga yang punya live dulu, yang kosong di bawahnya; chip di bar ikut turun. Hanya mengurutkan ulang, tidak menyembunyikan.
+- Di HP, yang tampil hanya live tanpa host, jadi keterangan "Berikutnya" tidak muncul di sana.
+
+## Zona waktu dan grup Siaran (18 Des 2026)
+- Jam tayang di kartu pertandingan akan datang ditulis dengan zona waktu, misalnya "Hari ini 19:00 WIB". Jam di Live score dan halaman Jadwal belum diberi WIB.
+- Perbaikan halaman Siaran (tab Sedang live): kalau user punya liga favorit tanpa host, kartunya tidak lagi tampil di bawah judul "Live bersama host"; judul "Siaran tanpa host" kini ditaruh tepat di kartu tanpa host pertama.
+
+## Layar hitung mundur untuk siaran akan datang (18 Des 2026, usulan)
+- Klik kartu pertandingan akan datang membuka halaman Nonton dalam mode hitung mundur, seperti premiere YouTube: label "Akan tayang", "Dimulai dalam" dengan jam, menit, detik, jam tayang dalam WIB, dan tombol "Ingatkan saya" (butuh login, bisa dibatalkan jadi "Pengingat aktif").
+- Judul, liga, dan host di bawah pemutar mengikuti kartu yang diklik. Siaran tanpa host memakai latar gelap, siaran berhost memakai gambar host yang diburamkan.
+- Chat dikunci dengan keterangan "Chat dibuka saat siaran dimulai". Kalau hitungan habis: "Siaran akan segera dimulai".
+- Prototipe: jam dihitung dari jam perangkat dalam WIB. Jam tayang di data contoh bisa sudah lewat, jadi bila sudah lewat prototipe memakai hitung mundur contoh (25 menit sampai sekitar 2,7 jam) supaya tampilannya tetap terlihat. Produksi memakai jam tayang asli dari data jadwal; setelah jam tayang, halaman beralih ke pemutar live.
+
+## Desktop: kartu tanpa host seragam dan jarak kotak Atur Beranda (18 Des 2026)
+- Semua kartu tanpa host (live dan akan datang) di Beranda, Siaran, Olahraga, Liga, dan Nonton tidak punya baris bawah (judul, liga, NOBAR ID); gambar kartu sudah memuat semuanya. Sepak bola memakai susunan yang sama dengan olahraga lain: liga kecil, dua tim rata kiri dengan logo tim kecil, label "Sepak bola" di kanan atas. Kartu berhost tidak berubah.
+- Konsekuensi: bintang penanda favorit yang tadinya di baris bawah tidak tampil di kartu tanpa host; favorit tetap terlihat lewat blok "Siaran favoritmu", chip, dan urutan.
+- Jarak atas dan bawah kotak "Mau olahraga lain di Beranda?" disamakan 36 px (sebelumnya sekitar 70 px).
+
+## Update 2026-12-18: Beranda desktop hanya siaran live tanpa host, liga tampil di kartu bola
+- Section olahraga dan "Siaran favoritmu" di Beranda desktop sekarang hanya menampilkan siaran live tanpa host, sama seperti HP. Siaran berhost dibuka lewat bagian Host. Hero desktop tidak berubah.
+- Hitungan live di header section ikut disesuaikan. Baris "Berikutnya" di section kosong tetap memakai jadwal terdekat.
+- Perbaikan: nama kompetisi di kartu sepak bola sempat kosong (tertimpa pemangkasan footer). Sekarang tampil di atas nama tim.
+
+## Update 2026-12-18: player hero dan profil host seperti bingkai siaran (Kick/Twitch)
+- Player hero Beranda (siaran sepak bola) dan player "Sedang live" di profil host tidak lagi menampilkan banner host. Isinya bingkai pertandingan (lapangan, nama tim), dengan tombol di tengah "Klik untuk nonton stream". Host dipilih lewat chip host dan tombol "Tonton di ...".
+- Ini placeholder: di produksi bingkai diganti cuplikan video siaran (hosts[i].pv sudah didukung).

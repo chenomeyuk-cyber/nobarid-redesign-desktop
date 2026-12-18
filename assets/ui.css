@@ -400,6 +400,9 @@ html[data-auth] .btn-masuk{display:none!important}
 .fvr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .fvc{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px 0 8px;border:1px solid rgba(232,184,74,.4);border-radius:999px;background:rgba(232,184,74,.08);font-size:12.5px;font-weight:600;color:#f1d58f}
 .fvc img{width:16px;height:16px;object-fit:contain}
+.fvc .fvx-rm{display:inline-grid;place-items:center;width:20px;height:20px;margin:0 -6px 0 2px;border-radius:50%;font-size:16px;line-height:1;color:#f1d58f;opacity:.75;transition:background .15s,opacity .15s}
+.fvc .fvx-rm:hover{opacity:1;background:rgba(232,184,74,.22)}
+@media (max-width:720px){.fvc{height:34px}.fvc .fvx-rm{width:26px;height:26px;font-size:18px}}
 .fve{padding:22px 20px;border:1px dashed #3d3d3d;border-radius:var(--r);font-size:14px;color:var(--m)}
 .fve a{color:var(--t);text-decoration:underline}
 .fvn{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:22px 24px;border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(135deg,#221010,#1A1A1A 60%)}
@@ -521,3 +524,30 @@ html[data-auth] .btn-masuk{display:none!important}
   .lg-t img{flex:none;width:36px;height:36px}
   .lg-t:active{transform:scale(.97);border-color:#F85050}
 }
+
+/* Kartu tanpa host seragam: logo tim kecil di samping nama (sepak bola) */
+.gen.tx .tb .tr{display:flex;align-items:center;gap:9px;min-width:0}
+.gen.tx .tb .tr img{flex:none;width:26px;height:26px;object-fit:contain}
+.gen.tx .tb .tr b{padding-right:0!important;min-width:0}
+.gen.tx .tb .tr:last-child{padding-right:56px}
+.gen.tx .tb .tr+i{margin:3px 0 3px 35px}
+.gen.tx .tb{margin:auto 0;padding-bottom:6px}
+.gen.tx .tb em{margin-top:5px;margin-bottom:8px}
+.gen.tx .tb .tr img{width:24px;height:24px}
+.gen.tx .tb .tr+i{margin:0 0 0 33px}
+.gen.tx .tb{padding-bottom:0}
+
+/* Hero: bingkai siaran seperti Kick/Twitch. Pertandingan jadi isi layar, tombol nonton di tengah. */
+.play:has(b){width:auto;height:auto;margin:0;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:10px;padding:14px 26px 14px 20px;border-radius:99px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.play:has(b) svg{width:20px;height:20px;margin:0}
+.play b{font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+.player:hover .play:has(b){transform:translate(-50%,-50%) scale(1.05);box-shadow:0 8px 34px rgba(217,8,8,.45)}
+.player:active .play:has(b){transform:translate(-50%,-50%) scale(.98)}
+.player.art.sfr{background:radial-gradient(circle at 50% 50%,transparent 0 17%,rgba(255,255,255,.16) 17.2% 17.9%,transparent 18.1%),linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.16) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#14502A 0 12.5%,#176031 12.5% 25%)}
+.player.art.sfr::before{display:none}
+.player.art.sfr::after{background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%),linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 50%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+@media(max-width:760px){.play:has(b){width:auto;height:auto;margin:0;padding:11px 18px 11px 14px;box-shadow:0 6px 20px rgba(0,0,0,.45)}.play b{font-size:13.5px}.play svg{width:16px;height:16px}}
+
+.vp.sfr{background:radial-gradient(circle at 50% 50%,transparent 0 17%,rgba(255,255,255,.16) 17.2% 17.9%,transparent 18.1%),linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.16) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#14502A 0 12.5%,#176031 12.5% 25%)}
+.vp.sfr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%),linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 50%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
+.vp.sfr .pl-art{display:block}
