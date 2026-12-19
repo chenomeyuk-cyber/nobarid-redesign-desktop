@@ -269,3 +269,6 @@ Alur baru, satu tempat tanpa pindah halaman:
 ## Update 2026-12-18: player hero dan profil host seperti bingkai siaran (Kick/Twitch)
 - Player hero Beranda (siaran sepak bola) dan player "Sedang live" di profil host tidak lagi menampilkan banner host. Isinya bingkai pertandingan (lapangan, nama tim), dengan tombol di tengah "Klik untuk nonton stream". Host dipilih lewat chip host dan tombol "Tonton di ...".
 - Ini placeholder: di produksi bingkai diganti cuplikan video siaran (hosts[i].pv sudah didukung).
+
+## Update 2026-12-19: banner promo Beranda
+- Banner promo baru (Boxing Day, 17 cabang olahraga, coin) hanya dipasang di mobile. Desktop tidak memakai banner promo karena sudah ada hero preview livestream.
