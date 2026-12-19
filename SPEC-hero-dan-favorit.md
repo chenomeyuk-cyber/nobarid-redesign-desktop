@@ -272,3 +272,10 @@ Alur baru, satu tempat tanpa pindah halaman:
 
 ## Update 2026-12-19: banner promo Beranda
 - Banner promo baru (Boxing Day, 17 cabang olahraga, coin) hanya dipasang di mobile. Desktop tidak memakai banner promo karena sudah ada hero preview livestream.
+
+
+## Update 2026-12-19: iklan pra-tayang dan animasi pertandingan (halaman nonton)
+- Setiap membuka nonton.html: iklan GIF 5 detik (bisa diklik, tujuan masih placeholder), lalu animasi sepak bola sederhana (assets/sim.js) sebagai pengganti stream.
+- Tamu: gerbang login muncul di detik ke-30 (5 detik iklan + 25 detik animasi). Sudah login: animasi loop tanpa gerbang.
+- Preview Beranda tidak melewati iklan; tetap gerbang login 30 detik. Mode hitung mundur (?up=1) tanpa iklan.
+- Catatan untuk dev: favorit, pengingat, dan status login di prototipe memakai localStorage (per browser); versi asli harus di server per akun.
