@@ -354,3 +354,18 @@ document.addEventListener('DOMContentLoaded', function () {
   document.addEventListener('DOMContentLoaded', function () { all(); new MutationObserver(later).observe(document.body, { childList: true, subtree: true }); });
   window.addEventListener('load', all);
 })();
+
+/* Banner promo Beranda (desktop): geser otomatis tiap 5 detik, panah, titik penunjuk */
+(function () {
+  var t = document.getElementById('bnd-t'), d = document.getElementById('bnd-d'); if (!t || !d) return;
+  var box = document.getElementById('bnd'), dots = d.children, n = t.children.length, timer, hold = false;
+  function idx() { return Math.round(t.scrollLeft / t.clientWidth); }
+  function mark() { var i = idx(); for (var k = 0; k < dots.length; k++) dots[k].className = k === i ? 'on' : ''; }
+  function to(i) { t.scrollTo({ left: ((i + n) % n) * t.clientWidth, behavior: 'smooth' }); }
+  t.addEventListener('scroll', function () { clearTimeout(t._m); t._m = setTimeout(mark, 60); }, { passive: true });
+  box.querySelector('.prev').addEventListener('click', function () { to(idx() - 1); });
+  box.querySelector('.next').addEventListener('click', function () { to(idx() + 1); });
+  function start() { clearInterval(timer); timer = setInterval(function () { if (!hold && !document.hidden) to(idx() + 1); }, 5000); }
+  box.addEventListener('mouseenter', function () { hold = true; }); box.addEventListener('mouseleave', function () { hold = false; start(); });
+  start();
+})();
