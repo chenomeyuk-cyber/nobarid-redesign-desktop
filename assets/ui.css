@@ -551,17 +551,3 @@ html[data-auth] .btn-masuk{display:none!important}
 .vp.sfr{background:radial-gradient(circle at 50% 50%,transparent 0 17%,rgba(255,255,255,.16) 17.2% 17.9%,transparent 18.1%),linear-gradient(90deg,transparent calc(50% - .5px),rgba(255,255,255,.16) calc(50% - .5px) calc(50% + .5px),transparent calc(50% + .5px)),repeating-linear-gradient(90deg,#14502A 0 12.5%,#176031 12.5% 25%)}
 .vp.sfr::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 26%),linear-gradient(0deg,rgba(0,0,0,.8) 0%,rgba(0,0,0,0) 50%),radial-gradient(120% 90% at 50% 50%,transparent 55%,rgba(0,0,0,.45) 100%)}
 .vp.sfr .pl-art{display:block}
-
-/* Banner promo Beranda (desktop) */
-.bnd{position:relative;margin-top:28px}
-.bnd-t{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:var(--r)}
-.bnd-t::-webkit-scrollbar{display:none}
-.bnd-t a{flex:0 0 100%;scroll-snap-align:center;display:block}
-.bnd-t img{display:block;width:100%;height:auto;aspect-ratio:1444/429;object-fit:cover}
-.bnd-a{position:absolute;top:50%;z-index:3;display:grid;place-items:center;width:40px;height:40px;margin-top:-20px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;opacity:0;transition:opacity .2s,background .15s}
-.bnd:hover .bnd-a,.bnd-a:focus-visible{opacity:1}
-.bnd-a:hover{background:rgba(217,8,8,.85)}
-.bnd-a.prev{left:14px}.bnd-a.next{right:14px}
-.bnd-d{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
-.bnd-d i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.45);transition:width .25s,background .25s}
-.bnd-d i.on{width:22px;background:#fff}
